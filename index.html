@@ -504,9 +504,10 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
 
 /* ── TESTIMONIOS ── */
 .testimonio{margin:0 auto}
+.testimonio-text.larga{font-size:clamp(20px,2.3vw,28px);line-height:1.45;max-width:820px;margin-left:auto;margin-right:auto}
 .testimonio-dato{color:#FFB7C2;font-weight:700;font-size:16px;margin-bottom:24px}
 .testimonio-foto{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.testimonio-logo{height:26px;width:auto;filter:brightness(0) invert(1);opacity:.8;margin-left:10px}
+.testimonio-logo{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.8;margin-left:10px}
 .testimonios-grid{max-width:1100px;margin:64px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;position:relative}
 .testimonio-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;margin:0;display:flex;flex-direction:column;gap:18px}
 .testimonio-card-text{font-size:16px;line-height:1.6;color:rgba(255,255,255,.9)}
@@ -618,7 +619,7 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
     <img src="assets/logos-clientes/ideal.webp" width="138" height="120" loading="lazy" decoding="async" alt="Ideal">
     <img src="assets/logos-clientes/tresmontes-lucchetti.webp" width="313" height="120" loading="lazy" decoding="async" alt="Tresmontes Lucchetti">
     <img src="assets/logos-clientes/dhl.webp" width="525" height="120" loading="lazy" decoding="async" alt="DHL">
-    <img src="assets/logos-clientes/medlog.webp" width="369" height="120" loading="lazy" decoding="async" alt="Medlog">
+    <img src="assets/logos-clientes/saval.webp" width="89" height="120" loading="lazy" decoding="async" alt="Laboratorio Saval">
     <img src="assets/logos-clientes/parque-arauco.webp" width="162" height="120" loading="lazy" decoding="async" alt="Parque Arauco">
     <img src="assets/logos-clientes/rosen.webp" width="500" height="150" loading="lazy" decoding="async" alt="Rosen">
     <img src="assets/logos-clientes/prosegur.webp" width="500" height="209" loading="lazy" decoding="async" alt="Prosegur">
@@ -1097,6 +1098,8 @@ const EQUIPO = [
      logo: "assets/logos-clientes/empresa.webp", foto: "assets/testimonios/nombre.webp",
      dato: "85% del equipo se atendió" }   (logo, foto y dato son opcionales) */
 const TESTIMONIOS = [
+  { cita: "El servicio entregado durante el operativo dental fue excelente. La experiencia fue muy bien recibida por nuestros colaboradores, quienes quedaron muy satisfechos con la atención. Destacamos especialmente el contacto previo a cada atención, ya que permitió organizar de mejor manera los horarios, cumplir con la programación establecida y asegurar que todos pudieran ser atendidos oportunamente. ¡Agradecemos la excelente disposición, coordinación y calidad del servicio entregado!",
+    nombre: "Pamela Pereira", cargo: "Encargada de Beneficios", empresa: "Laboratorio Saval", logo: "assets/logos-clientes/saval-recortado.webp" },
   // PENDIENTE: confirmar que este testimonio es real y completar la empresa (o reemplazarlo).
   { cita: "Implementamos Smile Up y ya es uno de los beneficios mejor evaluados por nuestros equipos. La gente lo agradece, y nosotros vemos el impacto en clima laboral.",
     nombre: "Carolina Méndez", cargo: "Gerente de Personas", empresa: "Empresa cliente" },
@@ -1144,7 +1147,7 @@ const PRENSA = [
     const principal = i === 0;
     const fig = el('figure', principal ? 'testimonio' : 'testimonio-card');
     if (principal) fig.appendChild(el('div', 'quote-mark', '"'));
-    fig.appendChild(el('blockquote', principal ? 'testimonio-text' : 'testimonio-card-text', t.cita));
+    fig.appendChild(el('blockquote', principal ? 'testimonio-text' + (t.cita.length > 220 ? ' larga' : '') : 'testimonio-card-text', t.cita));
     if (t.dato) fig.appendChild(el('div', 'testimonio-dato', t.dato));
     const cap = el('figcaption', 'testimonio-author');
     if (t.foto) cap.appendChild(img(t.foto, t.nombre, 'testimonio-foto'));
