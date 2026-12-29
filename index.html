@@ -420,10 +420,10 @@ footer{padding:52px 48px 24px;background:var(--ink);color:rgba(255,255,255,.65)}
 .prensa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
 .prensa-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;color:inherit;transition:transform .25s,box-shadow .25s}
 a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
-.prensa-card.destacada{grid-column:span 2;flex-direction:row}
+.prensa-card.destacada{grid-column:1/-1;flex-direction:row}
 .prensa-media{aspect-ratio:16/9;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;flex-shrink:0;position:relative}
-.prensa-card.destacada .prensa-media{aspect-ratio:auto;width:48%}
-.prensa-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prensa-card.destacada .prensa-media{aspect-ratio:auto;width:56%;min-height:340px}
+.prensa-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
 .prensa-media-nombre{font-family:'Fraunces',serif;font-size:34px;line-height:1.05;text-align:center}
 .prensa-body{padding:26px;display:flex;flex-direction:column;flex:1}
 .prensa-meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
@@ -444,6 +444,7 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
   .prensa-grid{grid-template-columns:1fr}
   .prensa-card.destacada{grid-column:auto;flex-direction:column}
   .prensa-card.destacada .prensa-media,.prensa-media{width:auto;aspect-ratio:16/7}
+  .prensa-card.destacada .prensa-media{aspect-ratio:1200/744;min-height:0}
   .prensa-media-nombre{font-size:26px}
   .prensa-body h3,.prensa-card.destacada .prensa-body h3{font-size:21px}
   .vistos-en{padding:24px 20px;gap:20px}
@@ -468,6 +469,7 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
 .cifras-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:center}
 .cifra strong{display:block;font-family:'Fraunces',serif;font-weight:400;font-size:52px;line-height:1;color:var(--coral);margin-bottom:8px}
 .cifra span{font-size:15px;color:var(--ink-soft)}
+.cifras-nota{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:24px}
 
 /* ── CALCULADORA ── */
 .calc{padding:120px 48px;background:#fff}
@@ -488,19 +490,6 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
 .calc-ahorro strong{font-size:22px;font-weight:700}
 .calc-result .btn-primary{align-self:flex-start;box-shadow:none}
 .calc-nota{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5}
-
-/* ── EQUIPO ── */
-.equipo{padding:120px 48px;background:var(--bg)}
-.equipo-inner{max-width:1380px;margin:0 auto}
-.equipo-head{text-align:center;max-width:700px;margin:0 auto}
-.equipo-head h2{font-size:clamp(34px,4vw,52px);margin-bottom:14px}
-.equipo-head p{font-size:17px;color:var(--ink-soft);line-height:1.6}
-.equipo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;margin-top:52px}
-.miembro img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-bottom:16px;background:var(--cream)}
-.miembro h3{font-family:'Fraunces',serif;font-size:22px;font-weight:500}
-.miembro .cargo{color:var(--coral-deep);font-weight:600;font-size:14px;margin:2px 0 6px}
-.miembro .registro{font-size:13px;color:var(--ink-soft)}
-.miembro p{font-size:14px;color:var(--ink-soft);line-height:1.55;margin-top:8px}
 
 /* ── TESTIMONIOS ── */
 .testimonio{margin:0 auto}
@@ -540,7 +529,7 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
 .cotiza-nota{grid-column:1/-1;font-size:12px;color:var(--ink-soft);text-align:center;line-height:1.5}
 
 @media(max-width:1000px){
-  .calc,.faq,.equipo{padding:72px 20px}
+  .calc,.faq{padding:72px 20px}
   .calc-box{grid-template-columns:1fr}
   .calc-form,.calc-result{padding:28px 22px}
   .cifras{padding:40px 20px}
@@ -845,17 +834,6 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
   </div>
 </section>
 
-<!-- EQUIPO (se llena desde la lista EQUIPO al final de la página; oculta si está vacía) -->
-<section class="equipo" id="equipo" hidden>
-  <div class="equipo-inner">
-    <div class="equipo-head reveal">
-      <h2 class="display">Quiénes atienden a tu equipo</h2>
-      <p>El equipo clínico que llega a tu empresa con la unidad móvil.</p>
-    </div>
-    <div class="equipo-grid" id="equipo-grid"></div>
-  </div>
-</section>
-
 <!-- TESTIMONIOS (se llenan desde la lista TESTIMONIOS al final de la página) -->
 <section class="testimonio-section" id="testimonios">
   <div id="testimonios-list"></div>
@@ -1085,13 +1063,12 @@ a.prensa-card:hover{transform:translateY(-4px);box-shadow:var(--sh-soft)}
 /* CIFRAS — franja de números bajo los logos de clientes.
    { valor: "+5.000", texto: "atenciones realizadas" } */
 const CIFRAS = [
+  { valor: "+11.000", texto: "atenciones realizadas" },
+  { valor: "+100", texto: "empresas atendidas" },
+  { valor: "8", texto: "años operando" },
+  { valor: "97", texto: "NPS de nuestros pacientes" },
 ];
-
-/* EQUIPO — dentistas y personal clínico.
-   { nombre: "Dra. Nombre Apellido", cargo: "Cirujana dentista", registro: "Registro SIS N° 123456",
-     foto: "assets/equipo/nombre.webp", bio: "Una o dos frases." } */
-const EQUIPO = [
-];
+const CIFRAS_NOTA = "Cifras a diciembre de 2026.";
 
 /* TESTIMONIOS — el primero se muestra en grande.
    { cita: "…", nombre: "Nombre Apellido", cargo: "Gerente de Personas", empresa: "Empresa",
@@ -1100,15 +1077,17 @@ const EQUIPO = [
 const TESTIMONIOS = [
   { cita: "El servicio entregado durante el operativo dental fue excelente. La experiencia fue muy bien recibida por nuestros colaboradores, quienes quedaron muy satisfechos con la atención. Destacamos especialmente el contacto previo a cada atención, ya que permitió organizar de mejor manera los horarios, cumplir con la programación establecida y asegurar que todos pudieran ser atendidos oportunamente. ¡Agradecemos la excelente disposición, coordinación y calidad del servicio entregado!",
     nombre: "Pamela Pereira", cargo: "Encargada de Beneficios", empresa: "Laboratorio Saval", logo: "assets/logos-clientes/saval-recortado.webp" },
-  // PENDIENTE: confirmar que este testimonio es real y completar la empresa (o reemplazarlo).
-  { cita: "Implementamos Smile Up y ya es uno de los beneficios mejor evaluados por nuestros equipos. La gente lo agradece, y nosotros vemos el impacto en clima laboral.",
-    nombre: "Carolina Méndez", cargo: "Gerente de Personas", empresa: "Empresa cliente" },
 ];
 
 /* PRENSA — apariciones en medios.
    { medio: "T13", tipo: "TV" | "Radio" | "Prensa escrita" | "Digital" | "Podcast", fecha: "AAAA-MM-DD",
      titulo: "Titular", resumen: "opcional", url: "https://…", imagen: "assets/prensa/nota.webp", destacada: true } */
 const PRENSA = [
+  { medio: "Las Últimas Noticias", tipo: "Prensa escrita", fecha: "2026-12-20",
+    titulo: "Clínica dental móvil va a las empresas para mejorar la salud bucal de los trabajadores",
+    resumen: "Reportaje de la sección Economía sobre cómo Smile Up lleva la atención dental preventiva a plantas, centros de distribución y tiendas de todo Chile.",
+    url: "https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-12-20&NewsID=570964&BodyID=0&PaginaId=9&FileType=Video&strNameFile=09_clinica_dental_movil_smile_up_lun.flv&iMoveScroll=411",
+    imagen: "assets/prensa/lun-2026-12-20.webp", destacada: true },
 ];
 
 /* ═════════════════════════════ Lógica (no hace falta tocar) ═════════════════════════════ */
@@ -1123,21 +1102,8 @@ const PRENSA = [
   /* Cifras */
   if (CIFRAS.length) {
     CIFRAS.forEach(c => { const d = el('div', 'cifra'); d.append(el('strong', null, c.valor), el('span', null, c.texto)); $('cifras-grid').appendChild(d); });
+    if (CIFRAS_NOTA) $('cifras').appendChild(el('p', 'cifras-nota', CIFRAS_NOTA));
     $('cifras').hidden = false;
-  }
-
-  /* Equipo */
-  if (EQUIPO.length) {
-    EQUIPO.forEach(p => {
-      const d = el('article', 'miembro');
-      if (p.foto) d.appendChild(img(p.foto, p.nombre));
-      d.appendChild(el('h3', null, p.nombre));
-      if (p.cargo) d.appendChild(el('div', 'cargo', p.cargo));
-      if (p.registro) d.appendChild(el('div', 'registro', p.registro));
-      if (p.bio) d.appendChild(el('p', null, p.bio));
-      $('equipo-grid').appendChild(d);
-    });
-    $('equipo').hidden = false;
   }
 
   /* Testimonios */
